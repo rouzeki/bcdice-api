@@ -3,7 +3,7 @@ FROM ruby:3.3-alpine
 COPY . bcdice-api/
 WORKDIR bcdice-api
 
-RUN apk --no-cache add --virtual .builddeps build-base \
+RUN apk --no-cache add --virtual .builddeps build-base git \
  && bundle config set without development test \
  && bundle install \
  && rm -rf /usr/local/bundle/cache/*.gem \
@@ -11,4 +11,4 @@ RUN apk --no-cache add --virtual .builddeps build-base \
 
 ENV APP_ENV production
 EXPOSE 9292
-CMD ["bundle", "exec", "rackup", "-E", "deployment"]
+CMD ["bundle", "exec", "rackup", "-E", "deployment", "-p", "9292", "-o", "0.0.0.0"]
