@@ -3,7 +3,6 @@
 source 'https://rubygems.org'
 
 gem 'bcdice', github: 'rouzeki/BCDice', branch: 'remake-liver_and_labyrinth'
-gem "rackup"
 
 gem 'sinatra', '~>4.0'
 gem 'sinatra-contrib', '~>4.0'
@@ -17,4 +16,6 @@ group :development, :test do
   gem 'rubocop', '~> 1.15.0', require: false
   gem 'test-unit', '~>3.3'
   gem 'tomlrb'
+gem "rackup"
+
 end
