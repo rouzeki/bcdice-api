@@ -16,6 +16,10 @@ group :development, :test do
   gem 'rubocop', '~> 1.15.0', require: false
   gem 'test-unit', '~>3.3'
   gem 'tomlrb'
+
+# 変更例（rackのバージョン制限を外し、rackupとpumaなどを読み込めるようにする）
+gem "rack"
 gem "rackup"
+
 
 end
