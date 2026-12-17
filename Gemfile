@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-gem 'bcdice', '~>3.0'
+gem 'bcdice', github: 'rouzeki/BCDice', branch: 'remake-liver_and_labyrinth'
 
 gem 'sinatra', '~>4.0'
 gem 'sinatra-contrib', '~>4.0'
