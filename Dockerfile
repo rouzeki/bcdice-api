@@ -8,7 +8,7 @@ RUN apk --no-cache add --virtual .builddeps build-base git \
  && bundle install \
  && gem install racc \
  && BCDICE_DIR=$(bundle info --path bcdice) \
- && racc -o "$BCDICE_DIR/lib/bcdice/arithmetic/parser.rb" "$BCDICE_DIR/lib/bcdice/arithmetic/parser.y" \
+ && find "$BCDICE_DIR/lib" -name "*.y" | while read f; do racc -o "${f%.y}.rb" "$f"; done \
  && rm -rf /usr/local/bundle/cache/*.gem \
  && apk del .builddeps
 
